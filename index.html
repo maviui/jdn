@@ -38,7 +38,6 @@ section.page.active {
   animation: fadeInUp 0.8s ease forwards;
 }
 
-/* Smooth intro animations */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: translateY(0); }
@@ -57,8 +56,23 @@ h1 {
   animation: fadeInScale 0.8s ease forwards;
 }
 
+/* NEW: Bigger & more visible text for page 1 */
+#page1 p {
+  font-size: clamp(1.8rem, 5vw, 2.8rem) !important;
+  color: #1a0d1a !important;
+  font-weight: 300 !important;
+  text-shadow: 
+    0 0 15px rgba(255,255,255,0.9),
+    0 4px 12px rgba(0,0,0,0.6),
+    2px 2px 6px rgba(0,0,0,0.4) !important;
+  letter-spacing: 1px;
+  margin-bottom: 35px !important;
+}
+
 p {
-  font-size:clamp(1rem,3vw,1.5rem);
+  font-size:clamp(2rem,3vw,1.5rem);
+  color: #1a0d1a !important;
+  font-weight: 300 !important;
   margin-bottom:30px;
   opacity:0;
   animation: fadeInUp 0.8s ease forwards;
@@ -97,7 +111,6 @@ button {
   position: relative;
 }
 
-/* Scrollable plan section */
 .plan {
   max-height:70vh;
   overflow-y:auto;
@@ -110,7 +123,6 @@ button {
   animation-delay: 0.6s;
 }
 
-/* Step cards */
 .plan .step {
   background:rgba(0,0,0,0.5);
   color:#fff;
@@ -126,7 +138,6 @@ button {
   to { opacity:1; transform:translateX(0); }
 }
 
-/* Staggered steps */
 .plan .step:nth-child(1){ animation-delay:0.2s; }
 .plan .step:nth-child(2){ animation-delay:0.4s; }
 .plan .step:nth-child(3){ animation-delay:0.6s; }
@@ -147,7 +158,6 @@ button {
   line-height:1.4;
 }
 
-/* Scrollbar styling */
 .plan::-webkit-scrollbar { width:8px; }
 .plan::-webkit-scrollbar-thumb {
   background:rgba(255,255,255,0.6);
@@ -156,15 +166,39 @@ button {
 .plan::-webkit-scrollbar-track {
   background:rgba(255,255,255,0.2);
 }
+
+/* Realistic Guy Animation */
+.smug-guy {
+  width: 200px;
+  height: 240px;
+  margin-bottom: 15px;
+  animation: smugGuySway 2.5s ease-in-out infinite;
+}
+
+@keyframes smugGuySway {
+  0%, 100% { transform: translateX(0px) rotate(0deg); }
+  33% { transform: translateX(-3px) rotate(-1deg); }
+  66% { transform: translateX(3px) rotate(1deg); }
+}
+
+/* Subtle wink */
+.smug-guy .left-eye {
+  animation: wink 5s infinite;
+}
+
+@keyframes wink {
+  0%, 85% { transform: scaleY(1); }
+  90% { transform: scaleY(0.2); }
+  95% { transform: scaleY(1); }
+}
 </style>
-
-
 </head>
 <body>
   <!-- Page 1: Question -->
   <section class="page active" id="page1">
     <h1>🌟 Hello Gorgeous! 🌟</h1>
-    <p>Do you want to go on a date with me? 💕</p>
+    <p>Will you go on a date with me? </p>
+    <p>(Please say YES)</p>
     <div class="buttons">
       <button class="yes" onclick="goToPage('page2')">YES 😍</button>
       <button class="no" id="noBtn">NO 🙅‍♀️</button>
@@ -173,8 +207,77 @@ button {
 
   <!-- Page 2: Confirmation -->
   <section class="page" id="page2">
-    <h1>I KNEW you'd say Yes hehe you really couldn’t resist me huh 😏</h1>
-    <p>Get ready for our fun adventure</p>
+    <svg class="smug-guy" viewBox="0 0 200 240">
+      <!-- Flower -->
+      <g transform="translate(155,45)">
+        <circle cx="0" cy="0" r="6" fill="#FF6B9D"/>
+        <path d="M-10 -5 Q0 -15 10 -5 Q15 0 10 5 Q0 15 -10 5 Q-15 0 -10 -5" fill="#FF1493"/>
+        <path d="M-5 -10 Q0 -20 5 -10 Q8 0 5 10 Q0 18 -5 10 Q-8 0 -5 -10" fill="#FF69B4" transform="rotate(45)"/>
+        <rect x="-2" y="6" width="4" height="18" rx="2" fill="#32CD32"/>
+        <circle cx="0" cy="25" r="2.5" fill="#228B22"/>
+      </g>
+
+      <!-- Head (more realistic shape) -->
+      <path d="M80 40 Q60 25 85 20 Q110 25 120 40 Q130 60 120 80 Q110 90 90 85 Q70 90 65 80 Q55 60 80 40 Z" fill="#FDBCB4" stroke="#E0917A" stroke-width="2.5" stroke-linejoin="round"/>
+      
+      <!-- Jawline -->
+      <path d="M75 85 Q85 95 105 92 Q115 88 110 82" fill="#F4A68C" stroke="#D87A5F" stroke-width="2"/>
+
+      <!-- Hair (short guy haircut) -->
+      <path d="M65 25 Q75 15 85 22 Q95 15 105 25 Q100 35 90 30 Q80 35 70 28 Z" fill="#2C1810"/>
+      <path d="M68 28 L72 22 L78 25 L75 30 Z" fill="#1A0F0A"/>
+      <path d="M88 28 L92 22 L98 25 L95 30 Z" fill="#1A0F0A"/>
+
+      <!-- Eyes (more realistic) -->
+      <g class="left-eye">
+        <ellipse cx="78" cy="48" rx="7" ry="9" fill="#F8F8F8" stroke="#333" stroke-width="1.5"/>
+        <ellipse cx="78" cy="50" rx="4" ry="3" fill="#4A4A4A"/>
+        <circle cx="78" cy="49" r="1.5" fill="white"/>
+      </g>
+      <ellipse cx="102" cy="50" rx="7" ry="9" fill="#F8F8F8" stroke="#333" stroke-width="1.5"/>
+      <ellipse cx="102" cy="52" rx="4" ry="3" fill="#4A4A4A"/>
+      <circle cx="102" cy="51" r="1.5" fill="white"/>
+
+      <!-- Eyebrows -->
+      <path d="M72 42 Q78 40 82 43" fill="none" stroke="#2C1810" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 42 Q102 40 106 43" fill="none" stroke="#2C1810" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Smug smirk (guy-like) -->
+      <path d="M78 68 Q88 72 98 68 Q103 70 105 67" fill="none" stroke="#E55A7D" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="84" cy="67" r="2" fill="#E55A7D"/>
+      <circle cx="96" cy="67" r="2" fill="#E55A7D"/>
+
+      <!-- Stubble -->
+      <circle cx="85" cy="75" r="1" fill="#4A4A4A" opacity="0.6"/>
+      <circle cx="92" cy="76" r="1" fill="#4A4A4A" opacity="0.6"/>
+      <circle cx="98" cy="74" r="1" fill="#4A4A4A" opacity="0.6"/>
+
+      <!-- Shirt collar -->
+      <path d="M65 85 L75 95 L85 92 L95 95 L105 92 L115 95 L125 85" fill="#4169E1" stroke="#2F5BB7" stroke-width="2"/>
+      
+      <!-- Shirt -->
+      <rect x="68" y="92" width="64" height="50" rx="8" fill="#1E90FF" stroke="#104E8B" stroke-width="2"/>
+      <path d="M85 105 L95 115 L105 105" fill="#4682B4" stroke="#2F5BB7" stroke-width="1.5"/>
+
+      <!-- Arms -->
+      <path d="M60 110 Q50 125 58 140 Q62 148 68 145" fill="#FDBCB4" stroke="#E0917A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="58" cy="140" r="7" fill="#FDBCB4" stroke="#E0917A" stroke-width="2"/>
+
+      <path class="holding-arm" d="M118 110 Q128 125 120 140 Q116 148 110 145" fill="#FDBCB4" stroke="#E0917A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="120" cy="140" r="7" fill="#FDBCB4" stroke="#E0917A" stroke-width="2"/>
+
+      <!-- Pants -->
+      <path d="M72 142 Q78 165 82 175 Q85 185 88 180 Q92 185 95 180 Q98 185 102 175 Q108 165 112 142" fill="#2C3E50"/>
+      <rect x="78" y="142" width="44" height="25" rx="12" fill="#34495E"/>
+
+      <!-- Shoes -->
+      <ellipse cx="82" cy="195" rx="12" ry="8" fill="#2C2C2C"/>
+      <ellipse cx="102" cy="195" rx="12" ry="8" fill="#2C2C2C"/>
+    </svg>
+    
+    <h1>I KNEW you'll say Yes hehe 
+    you really couldn't resist me huh</h1>
+    <p>Now click our mysterious plan bwahaha</p>
     <button class="yes" onclick="goToPage('page3')">👉 Reveal the Plan</button>
   </section>
 
@@ -182,38 +285,33 @@ button {
   <section class="page" id="page3">
     <h1>✨ Our Date Plan ✨</h1>
     <div class="plan">
-      <div class="step"><span class="icon">🚗</span><span class="title">Pickup</span><div class="desc">I’ll arrive in style, playlist ready.</div></div>
+      <div class="step"><span class="icon">🚗</span><span class="title">Pickup</span><div class="desc">I'll arrive in style, playlist ready.</div></div>
       <div class="step"><span class="icon">🍣</span><span class="title">Dinner</span><div class="desc">Sushi or pasta — your choice, candlelight guaranteed.</div></div>
       <div class="step"><span class="icon">🎡</span><span class="title">Fun Stop</span><div class="desc">Arcade games, ferris wheel, laughter overload.</div></div>
       <div class="step"><span class="icon">🌌</span><span class="title">Star Walk</span><div class="desc">A quiet stroll under the constellations.</div></div>
       <div class="step"><span class="icon">🍨</span><span class="title">Dessert</span><div class="desc">Ice cream sundaes or molten cake — sweet endings.</div></div>
       <div class="step"><span class="icon">🎶</span><span class="title">Music</span><div class="desc">Our song on repeat, maybe a dance.</div></div>
-      <div class="step"><span class="icon">💞</span><span class="title">Next Adventure</span><div class="desc">Already planning where we’ll go next.</div></div>
+      <div class="step"><span class="icon">💞</span><span class="title">Next Adventure</span><div class="desc">Already planning where we'll go next.</div></div>
     </div>
   </section>
 
   <script>
     function goToPage(pageId){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.remove('active');
-    p.style.animation = 'none'; // reset animation
-    void p.offsetWidth; // trigger reflow
-  });
-  const target = document.getElementById(pageId);
-  target.classList.add('active');
-}
+      document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+        p.style.animation = 'none';
+        void p.offsetWidth;
+      });
+      const target = document.getElementById(pageId);
+      target.classList.add('active');
+    }
 
-
-    // No button dodge
-   const noBtn = document.getElementById('noBtn');
-
-// Make "No" button dodge when hovered
-noBtn.addEventListener('mouseover', () => {
-  const x = Math.random() * 500 - 500; // random offset left/right
-  const y = Math.random() * 300 - 300;  // random offset up/down
-  noBtn.style.transform = `translate(${x}px, ${y}px)`;
-});
-
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * 500 - 500;
+      const y = Math.random() * 300 - 300;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
   </script>
 </body>
 </html>
