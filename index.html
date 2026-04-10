@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌟 Choose Your Destiny 🌟</title>
+ <style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: bgShift 20s ease infinite;
+  min-height: 100vh;
+  overflow:hidden;
+  color:#fff;
+}
+
+@keyframes bgShift {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+section.page {
+  height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+section.page.active {
+  display:flex;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Smooth intro animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size:clamp(2rem,5vw,3.5rem);
+  margin-bottom:20px;
+  background:linear-gradient(45deg,#FFD700,#FF69B4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: fadeInScale 0.8s ease forwards;
+}
+
+p {
+  font-size:clamp(1rem,3vw,1.5rem);
+  margin-bottom:30px;
+  opacity:0;
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  opacity:0;
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.yes {
+  background: linear-gradient(45deg,#00ff88,#00d4aa);
+  color: #000;
+  box-shadow: 0 5px 15px rgba(0,255,136,0.5);
+}
+.yes:hover { transform: scale(1.05); }
+
+.no {
+  background: linear-gradient(45deg,#ff6b6b,#ff4757);
+  color: #fff;
+  position: relative;
+}
+
+/* Scrollable plan section */
+.plan {
+  max-height:70vh;
+  overflow-y:auto;
+  padding-right:10px;
+  width:100%;
+  max-width:600px;
+  text-align:left;
+  opacity:0;
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
+/* Step cards */
+.plan .step {
+  background:rgba(0,0,0,0.5);
+  color:#fff;
+  margin:15px 0;
+  padding:15px;
+  border-radius:15px;
+  opacity:0;
+  transform:translateX(-20px);
+  animation: slideIn 0.6s ease forwards;
+}
+
+@keyframes slideIn {
+  to { opacity:1; transform:translateX(0); }
+}
+
+/* Staggered steps */
+.plan .step:nth-child(1){ animation-delay:0.2s; }
+.plan .step:nth-child(2){ animation-delay:0.4s; }
+.plan .step:nth-child(3){ animation-delay:0.6s; }
+.plan .step:nth-child(4){ animation-delay:0.8s; }
+.plan .step:nth-child(5){ animation-delay:1s; }
+.plan .step:nth-child(6){ animation-delay:1.2s; }
+.plan .step:nth-child(7){ animation-delay:1.4s; }
+
+.plan .title {
+  font-weight:700;
+  color:#FFD700;
+  font-size:1.2em;
+}
+
+.plan .desc {
+  margin-top:5px;
+  color:#fff;
+  line-height:1.4;
+}
+
+/* Scrollbar styling */
+.plan::-webkit-scrollbar { width:8px; }
+.plan::-webkit-scrollbar-thumb {
+  background:rgba(255,255,255,0.6);
+  border-radius:4px;
+}
+.plan::-webkit-scrollbar-track {
+  background:rgba(255,255,255,0.2);
+}
+</style>
+
+
+</head>
+<body>
+  <!-- Page 1: Question -->
+  <section class="page active" id="page1">
+    <h1>🌟 Hello Gorgeous! 🌟</h1>
+    <p>Do you want to go on a date with me? 💕</p>
+    <div class="buttons">
+      <button class="yes" onclick="goToPage('page2')">YES 😍</button>
+      <button class="no" id="noBtn">NO 🙅‍♀️</button>
+    </div>
+  </section>
+
+  <!-- Page 2: Confirmation -->
+  <section class="page" id="page2">
+    <h1>I KNEW you'd say Yes hehe you really couldn’t resist me huh 😏</h1>
+    <p>Get ready for our fun adventure</p>
+    <button class="yes" onclick="goToPage('page3')">👉 Reveal the Plan</button>
+  </section>
+
+  <!-- Page 3: Plan -->
+  <section class="page" id="page3">
+    <h1>✨ Our Date Plan ✨</h1>
+    <div class="plan">
+      <div class="step"><span class="icon">🚗</span><span class="title">Pickup</span><div class="desc">I’ll arrive in style, playlist ready.</div></div>
+      <div class="step"><span class="icon">🍣</span><span class="title">Dinner</span><div class="desc">Sushi or pasta — your choice, candlelight guaranteed.</div></div>
+      <div class="step"><span class="icon">🎡</span><span class="title">Fun Stop</span><div class="desc">Arcade games, ferris wheel, laughter overload.</div></div>
+      <div class="step"><span class="icon">🌌</span><span class="title">Star Walk</span><div class="desc">A quiet stroll under the constellations.</div></div>
+      <div class="step"><span class="icon">🍨</span><span class="title">Dessert</span><div class="desc">Ice cream sundaes or molten cake — sweet endings.</div></div>
+      <div class="step"><span class="icon">🎶</span><span class="title">Music</span><div class="desc">Our song on repeat, maybe a dance.</div></div>
+      <div class="step"><span class="icon">💞</span><span class="title">Next Adventure</span><div class="desc">Already planning where we’ll go next.</div></div>
+    </div>
+  </section>
+
+  <script>
+    function goToPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+    p.style.animation = 'none'; // reset animation
+    void p.offsetWidth; // trigger reflow
+  });
+  const target = document.getElementById(pageId);
+  target.classList.add('active');
+}
+
+
+    // No button dodge
+   const noBtn = document.getElementById('noBtn');
+
+// Make "No" button dodge when hovered
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * 500 - 500; // random offset left/right
+  const y = Math.random() * 300 - 300;  // random offset up/down
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+  </script>
+</body>
+</html>
